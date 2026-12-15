@@ -1,0 +1,15 @@
+[package]
+name = "analyzer"
+version = "0.1.0"
+edition = "2021"
+description = "과녁 맞히기 - AI 생성 이미지 분석 서버 (얼굴→혈자리, 윤곽선, 포스터, 난이도)"
+
+[dependencies]
+image = { version = "0.25", default-features = false, features = ["png", "jpeg", "webp", "bmp", "gif"] }
+rustface = "0.1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tiny_http = "0.12"
+
+[profile.release]
+opt-level = 3

@@ -1,0 +1,3 @@
+# MinGW 링커가 한글 경로를 못 읽어서 빌드 폴더를 영문 경로로 둠
+[build]
+target-dir = "C:/Users/shpar/.cache/cbsh-analyzer-target"

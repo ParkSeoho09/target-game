@@ -1,0 +1,15 @@
+{
+  "_설명": "얼굴이 인식되면 치명타 순위 5곳만 표시. max 는 그 혈자리 최고점(10,9,8,7,6). rings 의 r 은 얼굴 폭 대비 반경 비율, minus 는 최고점에서 깎는 점수. 범위 밖 0점.",
+  "rings": [
+    { "r": 0.05,  "minus": 0 },
+    { "r": 0.08,  "minus": 2 },
+    { "r": 0.11,  "minus": 4 }
+  ],
+  "points": [
+    { "id": "shuigou",    "name": "인중",     "rank": 1, "max": 10 },
+    { "id": "yintang",    "name": "인당",     "rank": 2, "max": 9 },
+    { "id": "taiyang_r",  "name": "태양(우)", "rank": 3, "max": 8 },
+    { "id": "chengjiang", "name": "승장",     "rank": 4, "max": 7 },
+    { "id": "taiyang_l",  "name": "태양(좌)", "rank": 5, "max": 6 }
+  ]
+}

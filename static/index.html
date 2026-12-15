@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>과녁 맞히기</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 1. 첫 화면: 규칙 → 시작하기 → 학번 -->
+<section id="screen-home" class="screen active">
+  <div class="center-col">
+    <div id="rules-box" class="rules-box">
+      <h1>과녁 맞히기</h1>
+      <ol class="rules">
+        <li>시작하기를 눌러주시고 자신의 학번을 입력하세요</li>
+        <li>원하는 카테고리를 클릭합니다.</li>
+        <li>원하는 이미지를 클릭합니다.</li>
+        <li>의자에 앉아서 얼굴로 공 발사위치를 좌우로 저으며 조정하세요</li>
+        <li>조정후 발사 버튼을 누르세요</li>
+        <li>발사된 공은 제자리에 다시 넣어두세요</li>
+        <li>한사람당 기회 10번입니다</li>
+        <li>1 2 3등에게는 소소한 상품이 있습니다.</li>
+        <li>높은 난이도를 할수록 점수가 배수로 늘어나니 참고하시길 바랍니다.</li>
+      </ol>
+      <button id="start-btn" class="big-btn">시작하기</button>
+    </div>
+    <button id="admin-open" class="ghost admin-open">관리자</button>
+    <div id="login-box" class="login-box hidden">
+      <div class="mystery">?</div>
+      <form id="login-form" class="form">
+        <label for="player-input">내 학번을 입력하세요</label>
+        <input id="player-input" inputmode="numeric" autocomplete="off" placeholder="예) 20537" required>
+        <div class="row"><button type="button" id="login-back" class="ghost">규칙 보기</button><button type="submit">확인</button></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- 2. 학번 클릭 → 세 가지 선택지 -->
+<section id="screen-menu" class="screen">
+  <header class="topbar"><span>과녁 고르기 · <span class="remain"></span></span><button class="home-btn ghost">홈</button></header>
+  <div class="center-col">
+    <button id="player-chip" class="player-chip"><span class="label">내 학번</span><b class="who"></b><small>눌러서 과녁 종류 고르기</small></button>
+    <div id="category-cards" class="category-cards hidden">
+      <button class="cat-card" data-cat="character"><span class="cat-icon">🧸</span>캐릭터</button>
+      <button class="cat-card" data-cat="textbook"><span class="cat-icon">📘</span>교과서</button>
+      <button class="cat-card" data-cat="ai"><span class="cat-icon">✨</span>AI 생성이미지</button>
+    </div>
+    <p id="menu-msg" class="msg"></p>
+  </div>
+</section>
+
+<!-- 3. 이미지 목록 + 검색 -->
+<section id="screen-gallery" class="screen">
+  <header class="topbar gallery-top">
+    <input id="search-input" type="search" placeholder="이미지 이름 검색 (전체 분류)" autocomplete="off">
+    <div class="tabs" id="cat-tabs"></div>
+    <span class="who-wrap">학번 <b class="who"></b> · <span class="remain"></span></span>
+    <button class="home-btn ghost">홈</button>
+  </header>
+  <div class="gallery-wrap">
+    <form id="ai-form" class="ai-form hidden">
+      <input id="ai-prompt" autocomplete="off" placeholder="AI에게 만들어 달라고 할 이미지 (예: 우주복 입은 고양이 캐릭터)">
+      <button type="submit">AI에게 요청</button>
+      <p id="ai-msg" class="msg"></p>
+    </form>
+    <div id="gallery"></div>
+    <p id="gallery-msg" class="msg"></p>
+  </div>
+</section>
+
+<!-- 4. 과녁 -->
+<section id="screen-play" class="screen">
+  <!-- 전체화면 전체가 점수 영역. 과녁 그림 밖 여백(점수표·안내 포함)을 맞히면 0점 -->
+  <div class="stage">
+    <canvas id="face-canvas"></canvas>
+    <div class="hud hud-info zero-zone">학번 <b class="who"></b> · <span class="remain"></span><br>
+      <span id="play-title"></span> <span id="play-stars" class="stars"></span> <span id="play-mult" class="mult"></span></div>
+    <div class="hud hud-btns zero-zone"><button id="back-gallery" class="ghost">목록</button> <button class="home-btn ghost">홈</button></div>
+    <p id="mode-badge" class="hud hud-badge mode-badge zero-zone"></p>
+    <aside class="hud hud-legend zero-zone" id="legend-panel">
+      <h3 id="legend-title">점수표</h3>
+      <table id="legend"></table>
+      <p class="zero-note">여백(이 점수표 포함)을 맞히면 0점</p>
+    </aside>
+    <p id="play-msg" class="hud hud-msg msg"></p>
+  </div>
+
+  <div id="result" class="overlay hidden">
+    <div class="result-card">
+      <div class="result-row"><span class="label">학번</span><b id="r-player"></b></div>
+      <div class="result-score"><span id="r-score">0</span><small>점</small></div>
+      <div id="r-calc" class="calc"></div>
+      <div id="r-detail" class="msg"></div>
+      <div class="result-stats">
+        <div><span class="label">누적 점수</span><b id="r-total"></b></div>
+        <div><span class="label">횟수</span><b id="r-attempts"></b></div>
+        <div><span class="label">순위</span><b id="r-rank"></b></div>
+      </div>
+      <div class="result-rank"><h3>실시간 순위</h3><ol id="ranking-list"></ol></div>
+      <p id="r-end" class="msg hidden">기회를 모두 사용했습니다. 참여해 주셔서 고마워요!</p>
+      <div class="result-btns">
+        <button id="retry-btn">다시하기</button>
+        <button class="home-btn ghost">홈</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 관리자 -->
+<section id="screen-admin" class="screen">
+  <header class="topbar"><span>관리자</span><button id="admin-home" class="ghost">홈</button></header>
+  <div class="admin-wrap">
+    <form id="admin-login" class="form">
+      <label for="admin-pw">관리자 비밀번호</label>
+      <input id="admin-pw" type="password" autocomplete="off">
+      <button type="submit">들어가기</button>
+      <p id="admin-msg" class="msg error"></p>
+    </form>
+    <div id="admin-panel" class="hidden">
+      <div class="admin-actions">
+        <h2>학번 기록 <small id="admin-count"></small></h2>
+        <span><button id="admin-reanalyze" class="ghost">이미지 난이도 다시 계산</button>
+        <button id="admin-reset" class="danger">전체 초기화</button></span>
+      </div>
+      <table id="admin-table"><thead><tr><th>순위</th><th>학번</th><th>점수</th><th>횟수</th><th></th></tr></thead><tbody></tbody></table>
+    </div>
+  </div>
+</section>
+
+<div id="analysis-status" class="analysis-status hidden"></div>
+<div id="loading" class="overlay hidden"><div class="spinner"></div><p id="loading-msg">과녁 준비 중…</p></div>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>

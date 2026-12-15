@@ -1,0 +1,14 @@
+# 실행 중 생기는 기록 (학번이 들어 있음)
+data/records.json
+data/*.pid
+data/*.tmp
+
+# 관리자 비밀번호
+admin_password.txt
+
+# GitHub 용량 제한(100MB)을 넘는 원본 압축 파일
+*.zip
+
+# 빌드·캐시
+__pycache__/
+analyzer/target/

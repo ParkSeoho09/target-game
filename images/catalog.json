@@ -1,0 +1,258 @@
+{
+ "_설명": "난이도는 화면이 이미지를 분석해 자동 계산(data/analysis.json). faceGroups = 얼굴(혈자리) 과녁으로 할 캐릭터 묶음. items 의 키는 '분류/파일명(확장자 제외)': faceBox=[x,y,너비,높이](0~1) 얼굴 위치 직접 지정, groupPhoto=true 단체사진(사진 전체가 과녁, 별 1), name/keywords 표시 이름·검색어.",
+ "faceGroups": [
+  "마블 타노스",
+  "둠",
+  "재난3부작 너의이름은",
+  "재난3부작 날씨의아이",
+  "재난3부작 스즈메의문단속",
+  "치지직 버추얼"
+ ],
+ "items": {
+  "character/닥터_둠": {
+   "faceBox": [
+    0.47,
+    0.03,
+    0.07,
+    0.08
+   ]
+  },
+  "character/그루트": {
+   "faceBox": [
+    0.4,
+    0.16,
+    0.12,
+    0.18
+   ]
+  },
+  "character/로켓": {
+   "faceBox": [
+    0.33,
+    0.18,
+    0.19,
+    0.18
+   ]
+  },
+  "character/블랙_팬서": {
+   "faceBox": [
+    0.28,
+    0.06,
+    0.18,
+    0.32
+   ]
+  },
+  "character/스파이더맨": {
+   "faceBox": [
+    0.45,
+    0.227,
+    0.095,
+    0.1
+   ]
+  },
+  "character/아이언맨": {
+   "faceBox": [
+    0.43,
+    0.08,
+    0.15,
+    0.17
+   ]
+  },
+  "character/에보니_모": {
+   "faceBox": [
+    0.4,
+    0.15,
+    0.17,
+    0.45
+   ]
+  },
+  "character/와스프": {
+   "faceBox": [
+    0.4,
+    0.13,
+    0.1,
+    0.13
+   ]
+  },
+  "character/울트론": {
+   "faceBox": [
+    0.445,
+    0.1,
+    0.065,
+    0.09
+   ]
+  },
+  "character/워_머신": {
+   "faceBox": [
+    0.55,
+    0.21,
+    0.085,
+    0.14
+   ]
+  },
+  "character/휴먼_토치": {
+   "faceBox": [
+    0.59,
+    0.15,
+    0.08,
+    0.08
+   ]
+  },
+  "character/아마노_히나": {
+   "faceBox": [
+    0.43,
+    0.12,
+    0.25,
+    0.42
+   ]
+  },
+  "character/다이진": {
+   "faceBox": [
+    0.31,
+    0.17,
+    0.16,
+    0.36
+   ]
+  },
+  "character/사다이진과_다이진": {
+   "groupPhoto": true
+  },
+  "character/스즈메와_소타": {
+   "groupPhoto": true
+  },
+  "character/감제이": {
+   "faceBox": [
+    0.16,
+    0.28,
+    0.7,
+    0.45
+   ]
+  },
+  "character/뇨롱이": {
+   "faceBox": [
+    0.35,
+    0.22,
+    0.28,
+    0.68
+   ]
+  },
+  "character/달콤레나_씨": {
+   "faceBox": [
+    0.1,
+    0.25,
+    0.8,
+    0.7
+   ]
+  },
+  "character/디디디용": {
+   "faceBox": [
+    0.2,
+    0.22,
+    0.6,
+    0.55
+   ]
+  },
+  "character/라디유": {
+   "faceBox": [
+    0.27,
+    0.15,
+    0.52,
+    0.6
+   ]
+  },
+  "character/러끼": {
+   "faceBox": [
+    0.12,
+    0.3,
+    0.45,
+    0.55
+   ]
+  },
+  "character/스나랑": {
+   "faceBox": [
+    0.22,
+    0.22,
+    0.36,
+    0.3
+   ]
+  },
+  "character/시즈키_토아": {
+   "faceBox": [
+    0.2,
+    0.25,
+    0.55,
+    0.6
+   ]
+  },
+  "character/연비니": {
+   "faceBox": [
+    0.43,
+    0.32,
+    0.22,
+    0.27
+   ]
+  },
+  "character/이로나묭_치카": {
+   "faceBox": [
+    0.25,
+    0.25,
+    0.27,
+    0.37
+   ]
+  },
+  "character/카린": {
+   "faceBox": [
+    0.14,
+    0.38,
+    0.74,
+    0.55
+   ]
+  },
+  "character/코가네_랑": {
+   "faceBox": [
+    0.15,
+    0.32,
+    0.5,
+    0.62
+   ]
+  },
+  "character/테리_눈나": {
+   "faceBox": [
+    0.3,
+    0.4,
+    0.38,
+    0.4
+   ]
+  },
+  "character/텐코_시부키": {
+   "faceBox": [
+    0.1,
+    0.3,
+    0.68,
+    0.65
+   ]
+  },
+  "character/스가_케이스케": {
+   "faceBox": [
+    0.353,
+    0.048,
+    0.19,
+    0.44
+   ]
+  },
+  "character/치이카와와_친구들": {
+   "groupPhoto": true
+  },
+  "character/에이스와_차탄": {
+   "groupPhoto": true
+  },
+  "character/차탄과_카봇": {
+   "groupPhoto": true
+  },
+  "character/아프로켄과_친구들": {
+   "groupPhoto": true
+  },
+  "character/어벤져스_엔드게임_단체": {
+   "groupPhoto": true
+  }
+ }
+}
