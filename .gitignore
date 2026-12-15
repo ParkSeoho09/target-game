@@ -1,14 +1,7 @@
-# 실행 중 생기는 기록 (학번이 들어 있음)
-data/records.json
+# 컴퓨터마다 달라지는 실행 정보 (다른 컴퓨터에서 엉뚱한 프로그램을 끌 수 있어 제외)
 data/*.pid
 data/*.tmp
 
-# 관리자 비밀번호
-admin_password.txt
-
-# GitHub 용량 제한(100MB)을 넘는 원본 압축 파일
-*.zip
-
-# 빌드·캐시
+# 캐시·빌드
 __pycache__/
 analyzer/target/
